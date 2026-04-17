@@ -1,0 +1,258 @@
+/*Add CSS styles here*/
+
+body {
+	margin: 0;
+	padding: 24px;
+	font-family: sans-serif;
+	background: #f7f4ea;
+}
+
+.pageTitle {
+	margin: 0 0 10px 0;
+	font-size: 2rem;
+	line-height: 1.1;
+	color: #1f1f1f;
+}
+
+.pageSubtitle {
+	margin: -2px 0 14px 0;
+	font-size: 0.95rem;
+	color: #5b5b5b;
+}
+
+.visualizationWrapper {
+	display: grid;
+	grid-template-columns: 700px minmax(500px, 1fr);
+	gap: 24px;
+	align-items: flex-start;
+	margin-bottom: 0;
+	width: 100%;
+	overflow-x: auto;
+}
+
+.visualizationWrapper.is-render-pending {
+	visibility: hidden;
+}
+
+.visualizationWrapper.is-render-ready {
+	visibility: visible;
+}
+
+.mapColumn {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	width: 700px;
+}
+
+.container {
+	display: block;
+	margin: 0;
+	background: #fffdf8;
+}
+
+.mapShell {
+	position: relative;
+	width: 700px;
+}
+
+.legendContainer {
+	width: 700px;
+	margin-top: 0;
+	padding: 0 0 8px 0;
+}
+
+.legend {
+	display: block;
+	overflow: visible;
+}
+
+.legendHeader {
+	font-size: 0.95rem;
+	font-weight: 700;
+	color: #1f1f1f;
+	margin-bottom: 8px;
+}
+
+
+.legendLevelText {
+	font-weight: 600;
+	font-size: 0.85rem;
+	fill: #1f1f1f;
+}
+
+.legendRangeText {
+	font-size: 0.78rem;
+	fill: #4a4a4a;
+}
+
+.axis path,
+.axis line {
+	fill: none;
+	stroke: black;
+	stroke-width: 1px;
+	shape-rendering: crispEdges;
+}
+
+.axis text {
+	font-family: sans-serif;
+	font-size: 0.9em;
+}
+
+.axisLabel {
+	font-size: 1em;
+	font-weight: 600;
+	fill: #2d2d2d;
+}
+
+.title {
+    font-family: sans-serif;
+    font-size: 1.4em;
+    font-weight: bold;
+    fill: #1f1f1f;
+}
+
+.chartNote {
+	font-size: 0.9em;
+	fill: #4a4a4a;
+}
+
+.tooltip {
+	position: absolute;
+	padding: 0.7rem 0.9rem;
+	background: rgba(31, 31, 31, 0.92);
+	color: #fffdf8;
+	border-radius: 6px;
+	font-size: 0.9em;
+	line-height: 1.35;
+	pointer-events: none;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+
+.tooltipTitle {
+	font-weight: 600;
+	margin-bottom: 0.2rem;
+}
+
+.tooltipSectionTitle {
+	margin-top: 0.45rem;
+	margin-bottom: 0.2rem;
+	font-weight: 700;
+}
+
+.loadingOverlay {
+	position: absolute;
+	inset: 0;
+	background: rgba(247, 244, 234, 0.24);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	z-index: 999;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transition: opacity 140ms ease, visibility 140ms ease;
+}
+
+.loadingOverlay.is-visible {
+	opacity: 1;
+	visibility: visible;
+}
+
+.loadingText {
+	font-size: 1rem;
+	color: #1f1f1f;
+	font-weight: 600;
+	background: rgba(255, 253, 248, 0.92);
+	padding: 0.45rem 0.7rem;
+	border-radius: 999px;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.loadError {
+	font-size: 0.95rem;
+	font-weight: 600;
+	color: #8d2f1b;
+	background: #fff0e8;
+	border: 1px solid #f3c8b8;
+	border-radius: 6px;
+	padding: 0.55rem 0.7rem;
+	max-width: 620px;
+}
+
+/* Bar Chart Styles */
+.barChartContainer {
+	border-radius: 6px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+	background: #fffdf8;
+	padding: 16px;
+	width: 100%;
+	min-width: 500px;
+	box-sizing: border-box;
+}
+
+@media (max-width: 1280px) {
+	.visualizationWrapper {
+		grid-template-columns: 1fr;
+	}
+
+	.mapColumn {
+		width: 100%;
+		max-width: 700px;
+	}
+
+	.mapShell {
+		width: 700px;
+	}
+
+	.legendContainer {
+		width: 100%;
+	}
+
+	.barChartContainer {
+		min-width: 0;
+	}
+}
+
+.barChart {
+	display: block;
+	overflow: visible;
+}
+
+.bar {
+	cursor: pointer;
+	transition: fill 0.2s ease, opacity 0.15s ease;
+}
+
+.bar:hover {
+	opacity: 0.85;
+	filter: brightness(0.95);
+}
+
+.bar.highlighted {
+	fill: #e8000d !important;
+	stroke: #9e0009 !important;
+	stroke-width: 1.5px !important;
+	opacity: 1;
+}
+
+.chartBackground {
+	fill: #f9f9f9;
+	stroke: #e0e0e0;
+	stroke-width: 1;
+}
+
+.chartFrame {
+	fill: none;
+	stroke: #999;
+	stroke-width: 1.5;
+}
+
+.chartTitle {
+	font-family: sans-serif;
+	font-size: 1.3em;
+	font-weight: 600;
+	fill: #1f1f1f;
+}
