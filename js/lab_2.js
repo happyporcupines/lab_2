@@ -18,9 +18,9 @@ window.onload = function () {
 	var periodOrder = [
 		"Paleoarchean",
 		"Mesoarchean",
+		"Mesoarchean-Neoarchean",
 		"Neoarchean",
 		"Paleoarchean-Neoarchean",
-		"Mesoarchean-Neoarchean",
 		"Neoarchean-Paleoproterozoic",
 		"Paleoproterozoic",
 		"Paleoproterozoic-Mesoproterozoic",
@@ -175,8 +175,8 @@ window.onload = function () {
 				return periodPalette[i % periodPalette.length];
 			}));
 
-		// Give each period enough vertical space so labels are legible.
-		icicleHeight = Math.max(760, periodValues.length * 30 + eraValues.length * 18);
+		// Base height on period rows so era blocks only grow by the periods they contain.
+		icicleHeight = Math.max(760, periodValues.length * 30);
 		icicleSvg
 			.attr("width", icicleWidth)
 			.attr("height", icicleHeight + 42);
@@ -313,9 +313,18 @@ window.onload = function () {
 			})
 		};
 
-		// Build the D3 hierarchy and compute values for partition layout sizing.
+		// Build hierarchy geometry with one unit per period so period rows are evenly sized.
 		var root = d3.hierarchy(hierarchyData)
-			.sum(function (d) { return d.value || 0; });
+			.sum(function (d) {
+				return d.children ? 0 : 1;
+			});
+
+		// Preserve real polygon totals for hover tooltips after decoupling layout from counts.
+		root.eachAfter(function (node) {
+			node.polygonCount = node.children
+				? node.children.reduce(function (sum, child) { return sum + (child.polygonCount || 0); }, 0)
+				: (node.data.value || 0);
+		});
 
 		// Partition uses [height, width] and yields x/y bounds for each node rectangle.
 		d3.partition().size([icicleHeight, icicleWidth])(root);
@@ -366,7 +375,7 @@ window.onload = function () {
 				}
 
 				// Tooltip shows hierarchy level name and polygon count at that node.
-				var count = d.value || 0;
+				var count = d.polygonCount || 0;
 				tooltip
 					.style("opacity", 1)
 					.html("<strong>" + (d.depth === 1 ? "Era" : "Period") + ":</strong> " + d.data.name + "<br><strong>Polygons:</strong> " + count);

@@ -39,19 +39,5 @@ This project outputs a browser-based, interactive geologic visualization built w
 - `lib/d3.v7.js`: D3 library.
 - `lib/topojson.js`: TopoJSON client library.
 
-## Run Locally
-
-Because the page loads local JSON data, open it through a local server (not `file://`).
-
-Example:
-
-```bash
-cd "/home/happyporcupine/VS Projects/Lab2"
-python -m http.server 8000
-```
-
-Then open:
-
-- `http://127.0.0.1:8000/index.html`
 
 
